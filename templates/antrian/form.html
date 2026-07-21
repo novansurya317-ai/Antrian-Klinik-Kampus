@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Tambah Antrian{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Tambah Antrian Baru</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="POST" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Pasien <span class="text-danger">*</span></label>
+                <select name="id_pasien" class="form-select" required>
+                    <option value="">-- Pilih Pasien --</option>
+                    {% for p in daftar_pasien %}
+                        <option value="{{ p.id_pasien }}">{{ p.nama }} {% if p.nim_nip %}({{ p.nim_nip }}){% endif %}</option>
+                    {% endfor %}
+                </select>
+                <div class="form-text">Jika pasien belum terdaftar, tambahkan dulu di menu Data Pasien.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Jenis Layanan <span class="text-danger">*</span></label>
+                <select name="jenis_layanan" class="form-select" required>
+                    <option value="">-- Pilih Layanan --</option>
+                    {% for jl in jenis_layanan_list %}
+                        <option value="{{ jl }}">{{ jl }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Keluhan</label>
+                <textarea name="keluhan" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{{ url_for('antrian_list') }}" class="btn btn-secondary">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

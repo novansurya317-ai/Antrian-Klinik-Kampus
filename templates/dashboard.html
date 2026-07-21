@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Dashboard Admin</h3>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>Total Antrian Hari Ini</h6>
+                <h2>{{ total_hari_ini }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning shadow-sm">
+            <div class="card-body">
+                <h6>Menunggu</h6>
+                <h2>{{ total_menunggu }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h6>Selesai</h6>
+                <h2>{{ total_selesai }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info shadow-sm">
+            <div class="card-body">
+                <h6>Rata-rata Tunggu (menit)</h6>
+                <h2>{{ rata_rata_tunggu }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header"><strong>Antrian Terbaru</strong></div>
+    <div class="card-body">
+        {% if antrian_terbaru %}
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>No. Antrian</th>
+                    <th>Nama</th>
+                    <th>Layanan</th>
+                    <th>Status</th>
+                    <th>Waktu Daftar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in antrian_terbaru %}
+                <tr>
+                    <td>{{ a.nomor_antrian }}</td>
+                    <td>{{ a.nama }}</td>
+                    <td>{{ a.jenis_layanan }}</td>
+                    <td>{{ a.status }}</td>
+                    <td>{{ a.waktu_daftar }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted mb-0">Belum ada data antrian.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

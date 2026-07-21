@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Beranda - Sistem Antrian Klinik{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <strong>Antrian Berjalan Hari Ini</strong>
+            </div>
+            <div class="card-body">
+                {% if antrian_berjalan %}
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No. Antrian</th>
+                                <th>Nama</th>
+                                <th>Layanan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in antrian_berjalan %}
+                            <tr>
+                                <td class="fw-bold">{{ a.nomor_antrian }}</td>
+                                <td>{{ a.nama }}</td>
+                                <td>{{ a.jenis_layanan }}</td>
+                                <td>
+                                    {% if a.status == 'menunggu' %}
+                                        <span class="badge bg-warning text-dark">Menunggu</span>
+                                    {% else %}
+                                        <span class="badge bg-info text-dark">Dipanggil</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-muted mb-0">Belum ada antrian hari ini.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <strong>Daftar Antrian Baru</strong>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Nama <span class="text-danger">*</span></label>
+                        <input type="text" name="nama" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">NIM/NIP</label>
+                        <input type="text" name="nim_nip" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select name="jenis_kelamin" class="form-select">
+                            <option value="">-- Pilih --</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">No. HP</label>
+                        <input type="text" name="no_hp" class="form-control" pattern="[0-9]*" title="Hanya angka">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Jenis Layanan <span class="text-danger">*</span></label>
+                        <select name="jenis_layanan" class="form-select" required>
+                            <option value="">-- Pilih Layanan --</option>
+                            {% for jl in jenis_layanan_list %}
+                                <option value="{{ jl }}">{{ jl }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Keluhan</label>
+                        <textarea name="keluhan" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Daftar Antrian</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
